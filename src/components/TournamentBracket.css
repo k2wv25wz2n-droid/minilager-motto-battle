@@ -1,0 +1,259 @@
+
+.bracket-section {
+  margin: 45px auto;
+  padding: 28px;
+  border: 1px solid #ffffff15;
+  border-radius: 24px;
+  background: #080b14aa;
+}
+
+.bracket-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.bracket-header > svg {
+  color: #a5b4fc;
+  margin-bottom: 15px;
+}
+
+.bracket-header h2 {
+  font-size: clamp(26px, 5vw, 48px);
+  letter-spacing: -0.04em;
+  margin: 12px 0;
+}
+
+.bracket-header p {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.bracket-scroll {
+  overflow-x: auto;
+  padding: 10px 0 20px;
+}
+
+.bracket-grid {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  min-width: max-content;
+}
+
+.bracket-round {
+  display: flex;
+  flex-direction: column;
+  width: 185px;
+  min-width: 185px;
+}
+
+.bracket-round > h3 {
+  color: #a5b4fc;
+  text-align: center;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin: 0 0 24px;
+}
+
+.bracket-round-matches {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  flex: 1;
+  gap: 20px;
+}
+
+.bracket-match {
+  position: relative;
+  padding: 10px;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  background: #111827;
+}
+
+.bracket-match.active {
+  border-color: #a78bfa;
+  box-shadow: 0 0 22px #818cf833;
+  animation: bracketPulse 2s infinite;
+}
+
+.bracket-match.completed {
+  border-color: #10b98144;
+}
+
+.bracket-match.pending {
+  opacity: 0.75;
+}
+
+.bracket-match-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 9px;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.bracket-live {
+  color: #c4b5fd;
+  background: #818cf822;
+  padding: 3px 6px;
+  border-radius: 5px;
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.bracket-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 10px;
+  min-height: 42px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #e2e8f0;
+  background: #ffffff05;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.bracket-entry + .bracket-entry {
+  margin-top: 5px;
+}
+
+.bracket-entry svg {
+  flex-shrink: 0;
+}
+
+.bracket-winner {
+  background: #10b98118;
+  color: #6ee7b7;
+}
+
+.bracket-loser {
+  color: #f87171;
+  opacity: 0.65;
+  text-decoration: line-through;
+}
+
+.bracket-placeholder {
+  color: #64748b;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.bracket-champion {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 12px;
+  margin: auto 0;
+  border: 1px solid #eab30877;
+  border-radius: 16px;
+  background: #eab3080d;
+  color: #fbbf24;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.bracket-champion strong {
+  font-size: 19px;
+}
+
+.bracket-byes {
+  margin-bottom: 30px;
+  padding: 16px;
+  border: 1px dashed #64748b66;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.bracket-byes > strong {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.bracket-bye-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.bracket-bye-list > span {
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: #ffffff08;
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+.bracket-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+  font-size: 11px;
+}
+
+.legend-active {
+  color: #a78bfa;
+}
+
+.legend-winner {
+  color: #6ee7b7;
+}
+
+.legend-loser {
+  color: #f87171;
+}
+
+.legend-pending {
+  color: #94a3b8;
+}
+
+@keyframes bracketPulse {
+  0%, 100% {
+    box-shadow: 0 0 10px #818cf822;
+  }
+
+  50% {
+    box-shadow: 0 0 25px #818cf855;
+  }
+}
+
+@media (max-width: 700px) {
+  .bracket-section {
+    padding: 16px;
+    margin: 25px auto;
+  }
+
+  .bracket-round {
+    width: 155px;
+    min-width: 155px;
+  }
+
+  .bracket-grid {
+    gap: 14px;
+  }
+
+  .bracket-entry {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bracket-match.active {
+    animation: none;
+  }
+}

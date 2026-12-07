@@ -1,0 +1,173 @@
+
+.stage-control {
+  margin-top: 30px;
+  padding: 20px;
+  border: 1px solid #818cf833;
+  border-radius: 18px;
+  background: #818cf808;
+}
+
+.stage-control > p {
+  color: #94a3b8;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.stage-options {
+  display: grid;
+  gap: 12px;
+}
+
+.stage-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 18px;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  background: #111827;
+  color: #cbd5e1;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.stage-option:hover {
+  border-color: #818cf8;
+  background: #818cf810;
+}
+
+.stage-option.selected {
+  border-color: #a78bfa;
+  background: #818cf81a;
+  box-shadow: 0 0 18px #818cf815;
+  color: #c4b5fd;
+}
+
+.stage-option > svg {
+  flex-shrink: 0;
+}
+
+.stage-option > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.stage-option strong {
+  font-size: 14px;
+}
+
+.stage-option small {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.stage-option:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.stage-live {
+  color: #6ee7b7;
+  background: #10b98122;
+  border: 1px solid #10b98144;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.stage-display {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.stage-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 10px 0;
+}
+
+.stage-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #a5b4fc;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.stage-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 10px #10b981;
+}
+
+.stage-fullscreen {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid #ffffff20;
+  border-radius: 8px;
+  background: #ffffff08;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.stage-fullscreen:hover {
+  color: #ffffff;
+  border-color: #818cf8;
+}
+
+:fullscreen {
+  background: #080b14;
+  overflow-y: auto;
+}
+
+:fullscreen .stage-display {
+  max-width: 1800px;
+}
+
+:fullscreen .stage-display .bracket-round {
+  flex: 1;
+  min-width: 180px;
+}
+
+:fullscreen .stage-display .bracket-entry {
+  font-size: 17px;
+  min-height: 48px;
+}
+
+:fullscreen .stage-display .bracket-grid {
+  min-width: 100%;
+}
+
+:fullscreen .stage-display .bracket-section {
+  margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+  .stage-control {
+    padding: 12px;
+  }
+
+  .stage-option {
+    padding: 14px;
+  }
+
+  .stage-status {
+    letter-spacing: 1px;
+  }
+}
