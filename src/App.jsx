@@ -347,72 +347,38 @@ function App() {
     )
   }, [user, game?.activeMatchId])
 
-  // TEILNEHMERREGISTRIERUNG
+  // TEILNEHMERREGISTRIERUNG – nur nach aktivem Beitritt
 
   useEffect(() => {
     setParticipantReady(false)
 
-    if (
-      !user ||
-      !gameReady ||
-      view !== 'participant' ||
-      isResetting
-    ) return
+    if (!user || isAdmin || !gameReady ||
+        view !== 'participant' || isResetting) return
 
-    let active = true
-    let registering = false
-
-    const participantRef = doc(
-      db,
-      'participants',
-      user.uid
+    return onSnapshot(
+      doc(db, 'participants', user.uid),
+      snapshot => setParticipantReady(snapshot.exists()),
+      err => setError(err.message)
     )
+  }, [user, isAdmin, view, gameReady, isResetting])
 
-    const unsubscribe = onSnapshot(
-      participantRef,
-      async snapshot => {
-        if (!active) return
+  async function joinGame() {
+    if (!user || isAdmin || !gameReady || isResetting || busy) return
 
-        if (snapshot.exists()) {
-          setParticipantReady(true)
-          return
-        }
+    setBusy(true)
+    setError('')
 
-        setParticipantReady(false)
-
-        if (registering) return
-
-        registering = true
-
-        try {
-          await setDoc(participantRef, {
-            joinedAt: serverTimestamp(),
-            lastSeen: serverTimestamp()
-          })
-
-          if (active) {
-            setParticipantReady(true)
-          }
-        } catch (err) {
-          if (active) {
-            setError(err.message)
-          }
-        } finally {
-          registering = false
-        }
-      },
-      err => {
-        if (active) {
-          setError(err.message)
-        }
-      }
-    )
-
-    return () => {
-      active = false
-      unsubscribe()
+    try {
+      await setDoc(doc(db, 'participants', user.uid), {
+        joinedAt: serverTimestamp(),
+        lastSeen: serverTimestamp()
+      })
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setBusy(false)
     }
-  }, [user, view, gameReady, isResetting])
+  }
 
   // FORMULARE BEI RESET LEEREN
 
@@ -701,11 +667,38 @@ function App() {
       )
     }
 
-    if (!user || !participantReady || !gameReady) {
+    if (!user || !gameReady) {
       return (
         <div className="waiting">
           Verbindung wird hergestellt …
         </div>
+      )
+    }
+
+    if (isAdmin) {
+      return (
+        <div className="waiting">
+          <h3>Moderatoraccount aktiv</h3>
+          Zum Teilnehmen bitte ein privates Browserfenster
+          oder ein anderes Gerät verwenden.
+        </div>
+      )
+    }
+
+    if (!participantReady) {
+      return (
+        <>
+          <h2>Willkommen zur Motto Battle!</h2>
+          <p>Bestätige deine Teilnahme, um mitzumachen.</p>
+          <button
+            className="primary-button"
+            disabled={busy}
+            onClick={joinGame}
+          >
+            {busy ? 'Beitritt läuft …' : 'Jetzt teilnehmen'}
+            <ArrowRight size={18} />
+          </button>
+        </>
       )
     }
 
