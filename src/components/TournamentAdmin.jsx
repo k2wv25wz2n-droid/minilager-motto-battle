@@ -24,7 +24,7 @@ export default function TournamentAdmin({
   mottos,
   participants
 }) {
-  const [duration, setDuration] = useState(20)
+  const [duration, setDuration] = useState(30)
   const [votes, setVotes] = useState([])
   const [votesReady, setVotesReady] = useState(false)
   const [busy, setBusy] = useState(false)
